@@ -23,136 +23,584 @@
 </head>
 <body>
   <div id="root"></div>
+  <script>
+    (()=>{
+      const root=document.getElementById('root');
+      const nav=[['home','Home'],['send','Send Parcel'],['find','Find Traveller'],['deliver','Become Traveller'],['deliveries','My Deliveries']];
+      const pages={
+        home:`<section class="pt-8 md:pt-12"><div class="max-w-7xl mx-auto px-4 md:px-6 py-12 grid lg:grid-cols-2 gap-12 items-center"><div><div class="inline-block px-3 py-2 rounded-full bg-sky text-blue text-xs font-bold">✦ INDIA'S TRUSTED DELIVERY NETWORK</div><h1 class="text-5xl md:text-6xl font-extrabold text-navy leading-tight mt-5">Send parcels with <span class="text-blue">trusted travellers</span>.</h1><p class="text-slate-600 text-lg mt-5 max-w-xl">Connect with verified people travelling on your route. Fast, affordable and flexible parcel delivery across India.</p><div class="flex flex-wrap gap-3 mt-8"><a href="#send" class="bg-blue text-white px-6 py-4 rounded-xl font-bold">Send a Parcel</a><a href="#deliver" class="bg-white border border-slate-200 text-navy px-6 py-4 rounded-xl font-bold">Travel & Deliver</a></div></div><div class="bg-gradient-to-br from-navy to-[#1d4f8f] rounded-[26px] p-6 md:p-8 text-white"><h3 class="text-xl font-bold">Where is your parcel going?</h3><div class="bg-white rounded-2xl p-5 mt-5 text-navy grid sm:grid-cols-2 gap-3"><label class="text-xs font-bold">From<input class="mt-2 w-full h-12 border border-slate-200 rounded-xl px-3" placeholder="Pickup city or PIN"></label><label class="text-xs font-bold">To<input class="mt-2 w-full h-12 border border-slate-200 rounded-xl px-3" placeholder="Destination city or PIN"></label><a href="#find" class="sm:col-span-2 text-center mt-2 py-3.5 bg-blue text-white rounded-xl font-bold">Find Travellers</a></div></div></div></section>`,
+        send:`<main class="max-w-7xl mx-auto px-4 md:px-6 py-10"><div class="mb-6"><p class="text-xs text-slate-400">GO PARCEL / <b class="text-blue">Send Parcel</b></p><h1 class="text-3xl font-extrabold text-navy">Send a Parcel</h1><p class="text-slate-500">Tell us what you need to deliver</p></div><div class="grid lg:grid-cols-[1fr_330px] gap-6"><div class="space-y-5"><div class="bg-white border border-slate-100 rounded-2xl p-6"><h2 class="font-bold text-navy mb-4">Route details</h2><div class="grid md:grid-cols-2 gap-4"><label class="text-sm font-bold">Pickup location<input required class="mt-2 w-full h-12 border border-slate-200 rounded-xl px-3" placeholder="Village, city or PIN code"></label><label class="text-sm font-bold">Destination location<input required class="mt-2 w-full h-12 border border-slate-200 rounded-xl px-3" placeholder="Village, city or PIN code"></label></div></div><div class="bg-white border border-slate-100 rounded-2xl p-6"><h2 class="font-bold text-navy mb-4">Parcel details</h2><div class="grid md:grid-cols-2 gap-4"><label class="text-sm font-bold">Category<select class="mt-2 w-full h-12 border border-slate-200 rounded-xl px-3"><option>Documents</option><option>Electronics</option><option>Clothing</option><option>Food</option><option>Medicine</option></select></label><label class="text-sm font-bold">Weight<input class="mt-2 w-full h-12 border border-slate-200 rounded-xl px-3" placeholder="e.g. 5 kg"></label></div></div></div><aside class="bg-navy text-white rounded-2xl p-6 h-fit"><h3 class="font-bold text-lg">Request summary</h3><div class="flex justify-between text-sm mt-5"><span>Service</span><b>Send parcel</b></div><button id="publishBtn" class="w-full mt-6 py-3.5 bg-blue rounded-xl font-bold">Publish Request</button></aside></div></main>`,
+        find:`<main class="max-w-7xl mx-auto px-4 md:px-6 py-10"><div class="mb-6"><h1 class="text-3xl font-extrabold text-navy">Find a Traveller</h1><p class="text-slate-500">Discover trusted travellers on your route</p></div><div class="bg-white border border-slate-100 rounded-2xl p-5 mb-5 grid md:grid-cols-3 gap-3"><label class="text-xs font-bold">From<input class="mt-2 w-full h-12 border border-slate-200 rounded-xl px-3" value="Nagpur"></label><label class="text-xs font-bold">To<input class="mt-2 w-full h-12 border border-slate-200 rounded-xl px-3" value="Pune"></label><button class="md:mt-6 h-12 bg-blue text-white rounded-xl font-bold">Search</button></div><div class="space-y-3"><div class="bg-white border border-slate-100 rounded-2xl p-5 flex items-center gap-4"><div class="w-14 h-14 rounded-xl bg-sky grid place-items-center text-2xl">👤</div><div class="flex-1"><h3 class="font-bold text-navy">Arjun Mehta ✓</h3><p class="text-xs text-slate-500">Verified • 48 deliveries</p><p class="text-sm mt-2">Nagpur → Pune • Today, 9:30 PM • 3 kg available</p></div><button class="px-4 py-2.5 bg-navy text-white rounded-xl font-bold requestBtn">Send Request</button></div><div class="bg-white border border-slate-100 rounded-2xl p-5 flex items-center gap-4"><div class="w-14 h-14 rounded-xl bg-sky grid place-items-center text-2xl">👤</div><div class="flex-1"><h3 class="font-bold text-navy">Riya Patil ✓</h3><p class="text-xs text-slate-500">Verified • 36 deliveries</p><p class="text-sm mt-2">Nagpur → Mumbai • Tomorrow, 6:00 AM • 8 kg available</p></div><button class="px-4 py-2.5 bg-navy text-white rounded-xl font-bold requestBtn">Send Request</button></div></div></main>`,
+        deliver:`<main class="max-w-7xl mx-auto px-4 md:px-6 py-10"><div class="mb-6"><h1 class="text-3xl font-extrabold text-navy">Become a Traveller</h1><p class="text-slate-500">Earn while travelling on your regular route</p></div><div class="bg-white border border-slate-100 rounded-2xl p-6 max-w-3xl"><h2 class="font-bold text-navy mb-5">Journey details</h2><div class="grid md:grid-cols-2 gap-4"><label class="text-sm font-bold">Starting location<input class="mt-2 w-full h-12 border border-slate-200 rounded-xl px-3" placeholder="City or PIN code"></label><label class="text-sm font-bold">Destination<input class="mt-2 w-full h-12 border border-slate-200 rounded-xl px-3" placeholder="City or PIN code"></label><label class="text-sm font-bold">Journey date<input type="date" class="mt-2 w-full h-12 border border-slate-200 rounded-xl px-3"></label><label class="text-sm font-bold">Departure time<input type="time" class="mt-2 w-full h-12 border border-slate-200 rounded-xl px-3"></label></div><button id="publishJourney" class="w-full mt-6 py-3.5 bg-blue text-white rounded-xl font-bold">Publish Journey</button></div></main>`,
+        deliveries:`<main class="max-w-7xl mx-auto px-4 md:px-6 py-10"><div class="mb-6"><h1 class="text-3xl font-extrabold text-navy">My Deliveries</h1><p class="text-slate-500">Track your parcels and journeys</p></div><div class="flex gap-2 mb-5 overflow-x-auto"><button class="px-4 py-2 bg-navy text-white rounded-full text-sm font-bold">All</button><button class="px-4 py-2 bg-white border rounded-full text-sm">Pending</button><button class="px-4 py-2 bg-white border rounded-full text-sm">Active</button><button class="px-4 py-2 bg-white border rounded-full text-sm">Completed</button></div><div class="space-y-3"><div class="bg-white border border-slate-100 rounded-2xl p-5 flex items-center gap-4"><div class="w-12 h-12 bg-sky rounded-xl grid place-items-center">▣</div><div class="flex-1"><b>GP-4821</b><p class="text-sm">Nagpur → Pune</p></div><b class="text-sm">Arjun Mehta</b><span class="px-3 py-1.5 bg-sky text-blue rounded-full text-xs font-bold">In Transit</span></div><div class="bg-white border border-slate-100 rounded-2xl p-5 flex items-center gap-4"><div class="w-12 h-12 bg-sky rounded-xl grid place-items-center">▣</div><div class="flex-1"><b>GP-4750</b><p class="text-sm">Mumbai → Nashik</p></div><b class="text-sm">Riya Patil</b><span class="px-3 py-1.5 bg-emerald-100 text-emerald-700 rounded-full text-xs font-bold">Delivered</span></div></div></main>`,
+        profile:`<main class="max-w-7xl mx-auto px-4 md:px-6 py-10" id="profileMain"></main>`
+      };
+      function toast(msg){const t=document.createElement('div');t.className='fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[100] bg-navy text-white px-5 py-3 rounded-xl font-bold shadow-xl';t.textContent='✓ '+msg;document.body.append(t);setTimeout(()=>t.remove(),2600)}
+      function openAuth(){const backdrop=document.createElement('div');backdrop.className='fixed inset-0 z-[70] bg-navy/50 backdrop-blur-sm grid place-items-center p-4';backdrop.innerHTML='<div class="bg-white w-full max-w-md rounded-3xl p-6"><button id="closeAuth" class="float-right text-xl">×</button><h2 class="text-2xl font-extrabold text-navy mt-8">Welcome to GO PARCEL</h2><p class="text-sm text-slate-500 mt-2">Sign in securely to continue</p><button id="googleAuth" class="w-full mt-6 py-3.5 border border-slate-200 rounded-xl font-bold">G &nbsp; Continue with Google</button><button id="phoneAuth" class="w-full mt-3 py-3.5 bg-blue text-white rounded-xl font-bold">Continue with Phone OTP</button></div>';document.body.append(backdrop);backdrop.querySelector('#closeAuth').onclick=()=>backdrop.remove();backdrop.querySelector('#googleAuth').onclick=()=>{backdrop.remove();toast('Google sign-in ready')};backdrop.querySelector('#phoneAuth').onclick=()=>{backdrop.remove();toast('Phone OTP ready')}}
+      function render(){const route=location.hash.slice(1)||'home';
+        let u=null;try{u=JSON.parse(localStorage.getItem('goParcelCurrentUser')||'null')}catch{}
+        window.goParcelRefreshHeader=render;
+        const accountButton=u
+          ?`<a href="#profile" id="profileBtn" class="flex items-center gap-2 bg-sky border border-blue/10 pl-1 pr-3 py-1.5 rounded-full"><span class="w-9 h-9 rounded-full bg-blue text-white grid place-items-center font-bold">${(u.name||'U').charAt(0).toUpperCase()}</span><span class="hidden sm:block text-sm font-bold text-navy max-w-28 truncate">${u.name}</span></a>`
+          :'<button id="authBtn" class="bg-navy text-white px-5 py-2.5 rounded-xl text-sm font-bold">Sign In</button>';
+        root.innerHTML=`<header class="fixed top-0 inset-x-0 z-50 bg-white/95 border-b border-slate-100"><div class="max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-20 flex items-center justify-between"><a href="#home" class="flex items-center gap-2"><div class="w-10 h-10 rounded-xl bg-blue text-white grid place-items-center font-bold">▣</div><div class="font-extrabold text-navy text-xl">GO <span class="text-blue">PARCEL</span></div></a><nav class="hidden lg:flex gap-7">${nav.map(([r,l])=>`<a href="#${r}" class="text-sm font-bold ${route===r?'text-blue':'text-slate-600'}">${l}</a>`).join('')}</nav>${accountButton}</div></header><main class="pt-16 md:pt-20">${pages[route]||pages.home}</main><nav class="md:hidden fixed bottom-0 inset-x-0 h-16 bg-white border-t grid grid-cols-5 z-50">${nav.map(([r,l])=>`<a href="#${r}" class="flex flex-col items-center justify-center text-[10px] font-bold ${route===r?'text-blue':'text-slate-400'}"><span class="text-lg">${r==='home'?'⌂':r==='send'?'＋':r==='find'?'⌕':r==='deliveries'?'▣':'●'}</span>${l==='Become Traveller'?'Deliver':l}</a>`).join('')}</nav>`;
+        const auth=document.getElementById('authBtn');if(auth){auth.onclick=openAuth}
+        if(route==='profile'&&u){const pm=document.getElementById('profileMain');if(pm){pm.innerHTML=`<div class="mb-6"><h1 class="text-3xl font-extrabold text-navy">My Profile</h1><p class="text-slate-500">Account and verification details</p></div><div class="bg-white border border-slate-100 rounded-2xl p-6 max-w-3xl"><div class="flex items-center gap-4"><span class="w-16 h-16 rounded-full bg-blue text-white grid place-items-center text-2xl font-bold">${(u.name||'U').charAt(0).toUpperCase()}</span><div><h2 class="font-bold text-navy text-xl">${u.name}</h2><span class="inline-block mt-2 px-3 py-1 rounded-full text-xs font-bold ${u.status==='approved'?'bg-emerald-100 text-emerald-700':'bg-amber-100 text-amber-700'}">${u.status==='approved'?'Verified Account':'Verification Pending'}</span></div></div><div class="grid md:grid-cols-2 gap-4 mt-6"><div class="border rounded-xl p-4"><small class="text-slate-400">Phone</small><p class="font-bold mt-1">${u.phone}</p></div><div class="border rounded-xl p-4"><small class="text-slate-400">Gmail</small><p class="font-bold mt-1">${u.email}</p></div><div class="border rounded-xl p-4 md:col-span-2"><small class="text-slate-400">Address</small><p class="font-bold mt-1">${u.address}</p></div></div><button id="logoutBtn" class="mt-6 px-5 py-3 border border-rose-200 text-rose-600 rounded-xl font-bold">Log Out</button></div>`;const logout=document.getElementById('logoutBtn');if(logout)logout.onclick=()=>{localStorage.removeItem('goParcelCurrentUser');toast('Logged out');location.hash='home';setTimeout(render,20)}}}
+        document.querySelectorAll('#publishBtn,#publishJourney,#saveProfile').forEach(b=>b.onclick=()=>toast(b.id==='saveProfile'?'Profile updated':b.id==='publishJourney'?'Journey published':'Parcel request published'));
+        document.querySelectorAll('.requestBtn').forEach(b=>b.onclick=()=>openRequestModal());
+      }
+      addEventListener('hashchange',render);render();
+    })();
+  </script>
 
-  <script type="module">
-    import React, {useEffect,useMemo,useRef,useState} from 'https://esm.sh/react@18.3.1';
-    import {createRoot} from 'https://esm.sh/react-dom@18.3.1/client';
-    import * as Icons from 'https://esm.sh/lucide-react@0.468.0';
-    import {initializeApp, getApps} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-    import {getAuth, GoogleAuthProvider, signInWithPopup, RecaptchaVerifier, signInWithPhoneNumber, signOut, onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-    import {getFirestore, doc,setDoc,getDoc,getDocs,collection,addDoc,query,where,onSnapshot,serverTimestamp,updateDoc} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+  <script type="text/plain" id="disabled-react-app">
+    <!-- Disabled React app for fallback -->
+    <div class="min-h-screen">
+      <header class="fixed top-0 inset-x-0 z-50 glass border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-20 flex items-center justify-between">
+          <button onclick="location.hash='home'">
+            <div class="flex items-center gap-2">
+              <div class="w-10 h-10 rounded-xl bg-blue text-white flex items-center justify-center shadow-lg shadow-blue/20">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-package-check" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                  <path d="M12 8v4l2 2" />
+                  <path d="M16 8v4l2 2" />
+                  <path d="M4 8v4l2 2" />
+                  <path d="M8 8v4l2 2" />
+                  <path d="M12 4v16" />
+                  <path d="M4 4v16" />
+                  <path d="M20 4v16" />
+                  <path d="M16 4v16" />
+                </svg>
+              </div>
+              <div class="leading-none">
+                <div class="font-extrabold text-navy text-xl tracking-tight">GO <span class="text-blue">PARCEL</span></div>
+                <div class="text-[8px] font-bold tracking-[.18em] text-slate-400 mt-1">DELIVER WITH TRUST</div>
+              </div>
+            </div>
+          </button>
+          <nav class="hidden lg:flex items-center gap-7">
+            <button onclick="location.hash='home'" class="text-sm font-semibold transition text-blue">Home</button>
+            <button onclick="location.hash='send'" class="text-sm font-semibold transition text-slate-600 hover:text-navy">Send Parcel</button>
+            <button onclick="location.hash='find'" class="text-sm font-semibold transition text-slate-600 hover:text-navy">Find Traveller</button>
+            <button onclick="location.hash='deliver'" class="text-sm font-semibold transition text-slate-600 hover:text-navy">Become a Traveller</button>
+            <button onclick="location.hash='deliveries'" class="text-sm font-semibold transition text-slate-600 hover:text-navy">My Deliveries</button>
+          </nav>
+          <div class="flex items-center gap-2">
+            <button class="hidden md:flex w-10 h-10 items-center justify-center rounded-full hover:bg-sky text-slate-600">
+              <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-bell" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                <path d="M18 8a6 6 0 0 0 -12 0v4a8 8 0 0 0 -2 6h16a8 8 0 0 0 -2 -6z" />
+                <path d="M12 18v2" />
+                <path d="M9 18h6" />
+              </svg>
+            </button>
+            <button onclick="location.hash='profile'" class="flex items-center gap-2 pl-1 pr-2 py-1 rounded-full border border-slate-200 bg-white">
+              <img src="https://i.pravatar.cc/150?img=12" alt="" class="w-9 h-9 rounded-full object-cover">
+              <span class="hidden md:block text-sm font-bold text-navy">Rahul</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-down" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                <path d="M6 9l6 6l6 -6" />
+              </svg>
+            </button>
+            <button onclick="location.hash='auth'" class="bg-navy hover:bg-blue text-white px-5 py-2.5 rounded-xl text-sm font-bold transition shadow-lg shadow-navy/10">
+              Sign In
+            </button>
+            <button class="lg:hidden p-2" onclick="toggleMobileMenu()">
+              <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-menu" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                <path d="M4 6h16" />
+                <path d="M4 12h16" />
+                <path d="M4 18h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="mobile-menu" class="lg:hidden absolute top-full left-0 right-0 bg-white border-t p-4 shadow-xl hidden">
+          <button onclick="location.hash='home'" class="block w-full text-left px-4 py-3 rounded-xl font-semibold">Home</button>
+          <button onclick="location.hash='send'" class="block w-full text-left px-4 py-3 rounded-xl font-semibold">Send Parcel</button>
+          <button onclick="location.hash='find'" class="block w-full text-left px-4 py-3 rounded-xl font-semibold">Find Traveller</button>
+          <button onclick="location.hash='deliver'" class="block w-full text-left px-4 py-3 rounded-xl font-semibold">Become a Traveller</button>
+          <button onclick="location.hash='deliveries'" class="block w-full text-left px-4 py-3 rounded-xl font-semibold">My Deliveries</button>
+        </div>
+      </header>
 
-    const h=React.createElement;
-    const Icon=({name,size=20,className=''})=>{const C=Icons[name]||Icons.Circle;return h(C,{size,className})};
+      <main class="pt-16 md:pt-20">
+        <section class="hero-grid relative overflow-hidden">
+          <div class="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+              <div class="relative z-10 fade-up">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sky text-blue text-xs font-bold mb-5">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-sparkles" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <path d="M12 8v4l2 2" />
+                    <path d="M16 8v4l2 2" />
+                    <path d="M4 8v4l2 2" />
+                    <path d="M8 8v4l2 2" />
+                    <path d="M12 4v16" />
+                    <path d="M4 4v16" />
+                    <path d="M20 4v16" />
+                    <path d="M16 4v16" />
+                  </svg>
+                  INDIA’S TRUSTED TRAVEL DELIVERY NETWORK
+                </div>
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-[1.08] text-navy">
+                  Send parcels with <span class="text-blue">trusted travellers</span>.
+                </h1>
+                <p class="mt-5 text-slate-600 text-lg leading-8 max-w-xl">
+                  Connect with verified people travelling on your route. Fast, affordable and flexible parcel delivery across India.
+                </p>
+                <div class="mt-8 flex flex-wrap gap-3">
+                  <button onclick="location.hash='send'" class="bg-blue hover:bg-navy text-white px-6 py-4 rounded-xl font-bold flex items-center gap-2 shadow-xl shadow-blue/20 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-package-plus" width="20" height="20" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                      <path d="M12 8v8m4 -4h-8" />
+                      <path d="M16 8v8a4 4 0 0 1 -4 4h-8" />
+                      <path d="M16 4v4a4 4 0 0 0 4 4h4" />
+                    </svg>
+                    Send a Parcel
+                  </button>
+                  <button onclick="location.hash='deliver'" class="bg-white border border-slate-200 text-navy px-6 py-4 rounded-xl font-bold flex items-center gap-2 hover:border-blue transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-navigation" width="20" height="20" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                      <path d="M12 4l9 7h-6v9l-3 -2.25l-3 2.25v-9h-6z" />
+                    </svg>
+                    Travel & Deliver
+                  </button>
+                </div>
+                <div class="mt-8 flex items-center gap-5">
+                  <div class="flex -space-x-2">
+                    <img src="https://i.pravatar.cc/80?img=21" class="w-9 h-9 rounded-full border-2 border-white" alt="">
+                    <img src="https://i.pravatar.cc/80?img=22" class="w-9 h-9 rounded-full border-2 border-white" alt="">
+                    <img src="https://i.pravatar.cc/80?img=23" class="w-9 h-9 rounded-full border-2 border-white" alt="">
+                    <img src="https://i.pravatar.cc/80?img=24" class="w-9 h-9 rounded-full border-2 border-white" alt="">
+                  </div>
+                  <div>
+                    <div class="flex text-amber-400">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-star" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <path d="M12 17.27l4.15 2.18a1 1 0 0 0 1.45 -1.054l-.832 -4.826l3.515 -3.429a1 1 0 0 0 -.588 -1.707l-4.943 -.717l-2.207 -4.48a1 1 0 0 0 -1.788 0l-2.207 4.48l-4.943 .717a1 1 0 0 0 -.588 1.707l3.515 3.429l-.832 4.826a1 1 0 0 0 1.45 1.054z" />
+                      </svg>
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-star" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <path d="M12 17.27l4.15 2.18a1 1 0 0 0 1.45 -1.054l-.832 -4.826l3.515 -3.429a1 1 0 0 0 -.588 -1.707l-4.943 -.717l-2.207 -4.48a1 1 0 0 0 -1.788 0l-2.207 4.48l-4.943 .717a1 1 0 0 0 -.588 1.707l3.515 3.429l-.832 4.826a1 1 0 0 0 1.45 1.054z" />
+                      </svg>
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-star" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <path d="M12 17.27l4.15 2.18a1 1 0 0 0 1.45 -1.054l-.832 -4.826l3.515 -3.429a1 1 0 0 0 -.588 -1.707l-4.943 -.717l-2.207 -4.48a1 1 0 0 0 -1.788 0l-2.207 4.48l-4.943 .717a1 1 0 0 0 -.588 1.707l3.515 3.429l-.832 4.826a1 1 0 0 0 1.45 1.054z" />
+                      </svg>
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-star" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <path d="M12 17.27l4.15 2.18a1 1 0 0 0 1.45 -1.054l-.832 -4.826l3.515 -3.429a1 1 0 0 0 -.588 -1.707l-4.943 -.717l-2.207 -4.48a1 1 0 0 0 -1.788 0l-2.207 4.48l-4.943 .717a1 1 0 0 0 -.588 1.707l3.515 3.429l-.832 4.826a1 1 0 0 0 1.45 1.054z" />
+                      </svg>
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-star" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <path d="M12 17.27l4.15 2.18a1 1 0 0 0 1.45 -1.054l-.832 -4.826l3.515 -3.429a1 1 0 0 0 -.588 -1.707l-4.943 -.717l-2.207 -4.48a1 1 0 0 0 -1.788 0l-2.207 4.48l-4.943 .717a1 1 0 0 0 -.588 1.707l3.515 3.429l-.832 4.826a1 1 0 0 0 1.45 1.054z" />
+                      </svg>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">
+                      <b class="text-navy">4.9/5</b> from 2,400+ deliveries
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="relative">
+                <div class="absolute -inset-8 bg-blue/10 rounded-full blur-3xl"></div>
+                <div class="relative bg-white rounded-[28px] p-3 shadow-2xl border border-slate-100">
+                  <div class="bg-gradient-to-br from-navy to-[#1d4f8f] rounded-[21px] p-6 md:p-8 text-white min-h-[420px]">
+                    <div class="flex justify-between items-center">
+                      <div>
+                        <p class="text-blue-100 text-sm">Good morning</p>
+                        <h3 class="text-xl font-bold mt-1">Where is your parcel going?</h3>
+                      </div>
+                      <div class="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-map-pin" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                          <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                          <path d="M12 2c-6.627 0 -10 7.163 -10 10a10 10 0 0 0 10 10c1.657 0 3.215 -.418 4.586 -1.172l-1.086 -4.586h-3.5v-3h3.5v-2.5c0 -3.036 1.789 -4.586 4.586 -4.586c1.293 0 2.645 .215 3.5 .586v4.586h-2.5c-1.293 0 -2.645 .215 -3.5 .586v2.5h3.5l-1 4.586c-1.371 .754 -2.929 1.172 -4.586 1.172a10 10 0 0 0 10 -10c0 -5.523 -4.477 -10 -10 -10z" />
+                        </svg>
+                      </div>
+                    </div>
+                    <div class="mt-4">
+                      <input type="text" placeholder="Enter pickup location" class="w-full h-12 px-3 rounded-xl border border-slate-200 outline-none focus:border-blue">
+                    </div>
+                    <div class="mt-4">
+                      <input type="text" placeholder="Enter destination" class="w-full h-12 px-3 rounded-xl border border-slate-200 outline-none focus:border-blue">
+                    </div>
+                    <div class="mt-4 flex gap-3">
+                      <button onclick="location.hash='find'" class="flex-1 h-12 px-4 rounded-xl bg-white border border-slate-200 text-navy font-bold flex items-center justify-center gap-2 hover:border-blue transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="20" height="20" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                          <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                          <path d="M10 4a6 6 0 0 0 0 12a6 6 0 0 0 0 -12z" />
+                          <path d="M21 21l-4.35 -4.35" />
+                        </svg>
+                        Find Travellers
+                      </button>
+                      <button onclick="location.hash='deliver'" class="flex-1 h-12 px-4 rounded-xl bg-navy text-white font-bold flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-navigation" width="20" height="20" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                          <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                          <path d="M12 4l9 7h-6v9l-3 -2.25l-3 2.25v-9h-6z" />
+                        </svg>
+                        Travel & Deliver
+                      </button>
+                    </div>
+                  </div>
+                  <div class="absolute right-2 md:right-8 bottom-3 float hidden sm:block">
+                    <div class="w-24 h-24 rounded-full bg-white/10 border border-white/20 flex items-center justify-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-package" width="44" height="44" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <path d="M12 8v4l2 2" />
+                        <path d="M16 8v4l2 2" />
+                        <path d="M4 8v4l2 2" />
+                        <path d="M8 8v4l2 2" />
+                        <path d="M12 4v16" />
+                        <path d="M4 4v16" />
+                        <path d="M20 4v16" />
+                        <path d="M16 4v16" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 mt-12">
+              <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-100 flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-sky text-blue flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-shield-check" width="21" height="21" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <path d="M12 17.27l4.15 2.18a1 1 0 0 0 1.45 -1.054l-.832 -4.826l3.515 -3.429a1 1 0 0 0 -.588 -1.707l-4.943 -.717l-2.207 -4.48a1 1 0 0 0 -1.788 0l-2.207 4.48l-4.943 .717a1 1 0 0 0 -.588 1.707l3.515 3.429l-.832 4.826a1 1 0 0 0 1.45 1.054z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-navy text-sm">Verified travellers</h3>
+                  <p class="text-xs text-slate-500 mt-1">100% ID checked</p>
+                </div>
+              </div>
+              <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-100 flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-sky text-blue flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-indian-rupee" width="21" height="21" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <path d="M12 17.25v-10.5" />
+                    <path d="M8.25 6h7.5" />
+                    <path d="M8.25 18h7.5" />
+                    <path d="M8.25 12h7.5" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-navy text-sm">Best prices</h3>
+                  <p class="text-xs text-slate-500 mt-1">Fair & negotiable</p>
+                </div>
+              </div>
+              <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-100 flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-sky text-blue flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-route" width="21" height="21" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <path d="M6 3v18l15 -9z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-navy text-sm">Flexible routes</h3>
+                  <p class="text-xs text-slate-500 mt-1">Village to metro</p>
+                </div>
+              </div>
+              <div class="bg-white rounded-2xl p-4 md:p-5 border border-slate-100 flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-sky text-blue flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-headphones" width="21" height="21" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <path d="M3 8v4a9 9 0 0 0 18 0v-4" />
+                    <path d="M3 8a9 9 0 0 0 18 0" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-navy text-sm">24/7 support</h3>
+                  <p class="text-xs text-slate-500 mt-1">We’re always here</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="py-14 md:py-20 bg-white">
+          <div class="max-w-7xl mx-auto px-4 md:px-6">
+            <div class="text-center max-w-2xl mx-auto">
+              <p class="text-blue font-bold text-sm">HOW IT WORKS</p>
+              <h2 class="text-3xl md:text-4xl font-extrabold text-navy mt-2">Delivery made simple</h2>
+              <p class="text-slate-500 mt-3">Three easy steps to send or deliver your parcel safely.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6 mt-10">
+              <div class="relative p-7 rounded-2xl border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition bg-white">
+                <div class="w-12 h-12 rounded-full bg-navy text-white flex items-center justify-center font-bold">
+                  1
+                </div>
+                <div class="absolute top-7 right-7 text-slate-200">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="38" height="38" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <path d="M10 4a6 6 0 0 0 0 12a6 6 0 0 0 0 -12z" />
+                    <path d="M21 21l-4.35 -4.35" />
+                  </svg>
+                </div>
+                <h3 class="text-lg font-bold text-navy mt-5">Search & match</h3>
+                <p class="text-sm text-slate-500 leading-6 mt-2">
+                  Enter your route and find a traveller going the same way.
+                </p>
+              </div>
+              <div class="relative p-7 rounded-2xl border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition bg-white">
+                <div class="w-12 h-12 rounded-full bg-navy text-white flex items-center justify-center font-bold">
+                  2
+                </div>
+                <div class="absolute top-7 right-7 text-slate-200">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-messages-square" width="38" height="38" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <path d="M3 3h18v18H3z" />
+                    <path d="M3 9h18" />
+                    <path d="M9 3v18" />
+                  </svg>
+                </div>
+                <h3 class="text-lg font-bold text-navy mt-5">Connect & agree</h3>
+                <p class="text-sm text-slate-500 leading-6 mt-2">
+                  Chat or call, confirm details, price and parcel safety.
+                </p>
+              </div>
+              <div class="relative p-7 rounded-2xl border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition bg-white">
+                <div class="w-12 h-12 rounded-full bg-navy text-white flex items-center justify-center font-bold">
+                  3
+                </div>
+                <div class="absolute top-7 right-7 text-slate-200">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-scan-line" width="38" height="38" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <path d="M9 12h6" />
+                    <path d="M9 16h6" />
+                    <path d="M9 8h6" />
+                    <path d="M4 6v12" />
+                    <path d="M20 6v12" />
+                  </svg>
+                </div>
+                <h3 class="text-lg font-bold text-navy mt-5">Track delivery</h3>
+                <p class="text-sm text-slate-500 leading-6 mt-2">
+                  Use OTP handover and track the parcel until delivery.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="py-14 md:py-20 bg-sky/60">
+          <div class="max-w-7xl mx-auto px-4 md:px-6">
+            <div class="flex items-end justify-between">
+              <div>
+                <p class="text-blue font-bold text-sm">POPULAR ROUTES</p>
+                <h2 class="text-3xl font-extrabold text-navy mt-2">Travellers across India</h2>
+              </div>
+              <button onclick="location.hash='find'" class="hidden md:flex items-center gap-2 text-blue font-bold">
+                View all
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-arrow-right" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                  <path d="M9 6l6 6l-6 6" />
+                </svg>
+              </button>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+              <button onclick="location.hash='find'" class="text-left bg-white p-5 rounded-2xl border border-white hover:border-blue hover:shadow-lg transition">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-full bg-sky text-blue flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-map-pin" width="17" height="17" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                      <path d="M12 2c-6.627 0 -10 7.163 -10 10a10 10 0 0 0 10 10c1.657 0 3.215 -.418 4.586 -1.172l-1.086 -4.586h-3.5v-3h3.5v-2.5c0 -3.036 1.789 -4.586 4.586 -4.586c1.293 0 2.645 .215 3.5 .586v4.586h-2.5c-1.293 0 -2.645 .215 -3.5 .586v2.5h3.5l-1 4.586c-1.371 .754 -2.929 1.172 -4.586 1.172a10 10 0 0 0 10 -10c0 -5.523 -4.477 -10 -10 -10z" />
+                    </svg>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-center gap-2 font-bold text-navy">
+                      Nagpur
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-arrow-right" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <path d="M9 6l6 6l-6 6" />
+                      </svg>
+                      Pune
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">12 travellers</p>
+                  </div>
+                </div>
+              </button>
+              <button onclick="location.hash='find'" class="text-left bg-white p-5 rounded-2xl border border-white hover:border-blue hover:shadow-lg transition">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-full bg-sky text-blue flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-map-pin" width="17" height="17" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                      <path d="M12 2c-6.627 0 -10 7.163 -10 10a10 10 0 0 0 10 10c1.657 0 3.215 -.418 4.586 -1.172l-1.086 -4.586h-3.5v-3h3.5v-2.5c0 -3.036 1.789 -4.586 4.586 -4.586c1.293 0 2.645 .215 3.5 .586v4.586h-2.5c-1.293 0 -2.645 .215 -3.5 .586v2.5h3.5l-1 4.586c-1.371 .754 -2.929 1.172 -4.586 1.172a10 10 0 0 0 10 -10c0 -5.523 -4.477 -10 -10 -10z" />
+                    </svg>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-center gap-2 font-bold text-navy">
+                      Mumbai
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-arrow-right" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <path d="M9 6l6 6l-6 6" />
+                      </svg>
+                      Ahmedabad
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">8 travellers</p>
+                  </div>
+                </div>
+              </button>
+              <button onclick="location.hash='find'" class="text-left bg-white p-5 rounded-2xl border border-white hover:border-blue hover:shadow-lg transition">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-full bg-sky text-blue flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-map-pin" width="17" height="17" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                      <path d="M12 2c-6.627 0 -10 7.163 -10 10a10 10 0 0 0 10 10c1.657 0 3.215 -.418 4.586 -1.172l-1.086 -4.586h-3.5v-3h3.5v-2.5c0 -3.036 1.789 -4.586 4.586 -4.586c1.293 0 2.645 .215 3.5 .586v4.586h-2.5c-1.293 0 -2.645 .215 -3.5 .586v2.5h3.5l-1 4.586c-1.371 .754 -2.929 1.172 -4.586 1.172a10 10 0 0 0 10 -10c0 -5.523 -4.477 -10 -10 -10z" />
+                    </svg>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-center gap-2 font-bold text-navy">
+                      Delhi
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-arrow-right" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <path d="M9 6l6 6l-6 6" />
+                      </svg>
+                      Jaipur
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">15 travellers</p>
+                  </div>
+                </div>
+              </button>
+              <button onclick="location.hash='find'" class="text-left bg-white p-5 rounded-2xl border border-white hover:border-blue hover:shadow-lg transition">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-full bg-sky text-blue flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-map-pin" width="17" height="17" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                      <path d="M12 2c-6.627 0 -10 7.163 -10 10a10 10 0 0 0 10 10c1.657 0 3.215 -.418 4.586 -1.172l-1.086 -4.586h-3.5v-3h3.5v-2.5c0 -3.036 1.789 -4.586 4.586 -4.586c1.293 0 2.645 .215 3.5 .586v4.586h-2.5c-1.293 0 -2.645 .215 -3.5 .586v2.5h3.5l-1 4.586c-1.371 .754 -2.929 1.172 -4.586 1.172a10 10 0 0 0 10 -10c0 -5.523 -4.477 -10 -10 -10z" />
+                    </svg>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-center gap-2 font-bold text-navy">
+                      Bangalore
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-arrow-right" width="14" height="14" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <path d="M9 6l6 6l-6 6" />
+                      </svg>
+                      Chennai
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">10 travellers</p>
+                  </div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
 
-    const firebaseConfig = (()=>{try{return JSON.parse(window.localStorage.getItem('goParcelFirebaseConfig')||'{}')}catch{return {}}})();
-    let app=null,auth=null,db=null,firebaseReady=false;
-    if(firebaseConfig.apiKey){try{app=getApps().length?getApps()[0]:initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);firebaseReady=true}catch(e){console.warn(e)}}
+      <footer class="py-8 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 md:px-6">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div>
+              <h3 class="font-bold text-navy mb-4">Company</h3>
+              <ul class="space-y-2 text-sm">
+                <li><a href="#" class="text-slate-600 hover:text-blue transition">About us</a></li>
+                <li><a href="#" class="text-slate-600 hover:text-blue transition">Careers</a></li>
+                <li><a href="#" class="text-slate-600 hover:text-blue transition">Blog</a></li>
+                <li><a href="#" class="text-slate-600 hover:text-blue transition">Contact</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="font-bold text-navy mb-4">Support</h3>
+              <ul class="space-y-2 text-sm">
+                <li><a href="#" class="text-slate-600 hover:text-blue transition">Help Center</a></li>
+                <li><a href="#" class="text-slate-600 hover:text-blue transition">Terms of Service</a></li>
+                <li><a href="#" class="text-slate-600 hover:text-blue transition">Privacy Policy</a></li>
+                <li><a href="#" class="text-slate-600 hover:text-blue transition">Refund Policy</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="font-bold text-navy mb-4">Follow us</h3>
+              <div class="flex gap-4">
+                <a href="#" class="text-slate-600 hover:text-blue transition">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-facebook" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <path d="M12 2c-5.523 0 -10 4.477 -10 10a10 10 0 0 0 10 10c1.657 0 3.215 -.418 4.586 -1.172l-1.086 -4.586h-3.5v-3h3.5v-2.5c0 -3.036 1.789 -4.586 4.586 -4.586c1.293 0 2.645 .215 3.5 .586v4.586h-2.5c-1.293 0 -2.645 .215 -3.5 .586v2.5h3.5l-1 4.586c-1.371 .754 -2.929 1.172 -4.586 1.172a10 10 0 0 0 10 -10c0 -5.523 -4.477 -10 -10 -10z" />
+                  </svg>
+                </a>
+                <a href="#" class="text-slate-600 hover:text-blue transition">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-twitter" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <path d="M22 4.01c-1.077 .478 -2.227 .798 -3.434 .94c1.243 -.746 2.2 -1.917 2.645 -3.356c-1.165 .688 -2.455 1.188 -3.84 1.454c-1.099 -1.173 -2.65 -1.905 -4.384 -1.905c-3.318 0 -6 2.682 -6 6c0 .469 .053 .925 .158 1.372c-4.975 -.248 -9.388 -2.628 -12.355 -6.227c-.514 .882 -.804 1.908 -.804 2.998c0 2.067 1.055 3.889 2.657 4.965c-1.007 -.032 -1.963 -.308 -2.793 -.767c-.001 .025 -.001 .051 -.001 .076c0 2.885 2.051 5.293 4.785 5.834c-.5 .136 -1.029 .209 -1.575 .209c-.384 0 -.761 -.037 -1.128 -.107c.762 2.375 2.975 4.086 5.594 4.131c-2.052 1.607 -4.637 2.573 -7.407 2.573c-.481 0 -.956 -.028 -1.428 -.085c2.635 1.688 5.775 2.674 9.165 2.674c10.999 0 17.007 -9.12 17.007 -17.007c0 -.259 -.006 -.517 -.018 -.774c1.168 -.845 2.183 -1.898 2.983 -3.086z" />
+                  </svg>
+                </a>
+                <a href="#" class="text-slate-600 hover:text-blue transition">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-instagram" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <path d="M7 2a5 5 0 0 0 -5 5v10a5 5 0 0 0 5 5h10a5 5 0 0 0 5 -5v-10a5 5 0 0 0 -5 -5h-10z" />
+                    <path d="M17 2v4h-10v-4" />
+                    <path d="M7 22v-4h10v4" />
+                    <path d="M2 7h4v10h-4z" />
+                    <path d="M22 7h-4v10h4z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </script>
 
-    const uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
-    const demoUser={uid:'demo-user',displayName:'Rahul Sharma',email:'rahul@example.com',photoURL:'https://i.pravatar.cc/150?img=12',phoneNumber:'+91 98765 43210',verified:true,provider:'Google'};
+  <script>
+  (()=>{
+    const STORAGE_USERS='goParcelUsers';
+    const STORAGE_REQUESTS='goParcelRequests';
+    const STORAGE_CURRENT='goParcelCurrentUser';
+    const get=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback))}catch{return fallback}};
+    const set=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+    const users=()=>get(STORAGE_USERS,[]);
+    const requests=()=>get(STORAGE_REQUESTS,[]);
+    const current=()=>get(STORAGE_CURRENT,null);
 
-    function App(){
-      const [route,setRoute]=useState(location.hash.slice(1)||'home');
-      const [user,setUser]=useState(firebaseReady?null:demoUser);
-      const [authOpen,setAuthOpen]=useState(false);
-      const [authTab,setAuthTab]=useState('google');
-      const [mobileMenu,setMobileMenu]=useState(false);
-      const [toast,setToast]=useState('');
-      const [profileOpen,setProfileOpen]=useState(false);
+    function toast(msg){const el=document.createElement('div');el.className='fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[110] bg-navy text-white px-5 py-3 rounded-xl font-bold shadow-xl';el.textContent='✓ '+msg;document.body.append(el);setTimeout(()=>el.remove(),3000)}
 
-      useEffect(()=>{const on=()=>setRoute(location.hash.slice(1)||'home');addEventListener('hashchange',on);return()=>removeEventListener('hashchange',on)},[]);
-      useEffect(()=>{if(firebaseReady&&auth){const unsub=onAuthStateChanged(auth,async u=>{if(!u){setUser(null);return}const ref=doc(db,'users',u.uid);let profile=(await getDoc(ref)).data();if(!profile){profile={name:u.displayName||u.phoneNumber||'GO PARCEL User',email:u.email||'',phone:u.phoneNumber||'',photo:u.photoURL||`https://ui-avatars.com/api/?name=${encodeURIComponent(u.displayName||'User')}`,verified:u.emailVerified||!!u.phoneNumber,createdAt:serverTimestamp(),provider:u.providerData?.[0]?.providerId||'phone'};await setDoc(ref,profile)}setUser({uid:u.uid,...profile})});return unsub}},[]);
-      const notify=(m)=>{setToast(m);setTimeout(()=>setToast(''),3000)};
-      const navigate=(r)=>{location.hash=r;setMobileMenu(false);window.scrollTo({top:0,behavior:'smooth'})};
+    function modal(html){const old=document.querySelector('.go-modal-backdrop');if(old)old.remove();const back=document.createElement('div');back.className='go-modal-backdrop fixed inset-0 z-[100] bg-navy/50 backdrop-blur-sm grid place-items-center p-4';back.innerHTML=`<div class="bg-white w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-3xl p-6">${html}</div>`;document.body.append(back);back.addEventListener('click',e=>{if(e.target===back)back.remove()});return back}
 
-      return h('div',{className:'min-h-screen'},
-        h(Header,{route,navigate,user,openAuth:()=>setAuthOpen(true),openProfile:()=>setProfileOpen(true),mobileMenu,setMobileMenu,signOutUser:async()=>{if(firebaseReady)await signOut(auth);setUser(firebaseReady?null:demoUser);notify('Signed out successfully')}}),
-        route==='home'&&h(Home,{navigate,openAuth:()=>setAuthOpen(true),user}),
-        route==='send'&&h(ParcelForm,{navigate,user,notify}),
-        route==='find'&&h(FindTraveller,{navigate,user,notify}),
-        route==='deliver'&&h(BecomeTraveller,{navigate,user,notify}),
-        route==='deliveries'&&h(Deliveries,{navigate,notify}),
-        route==='profile'&&h(Profile,{navigate,user,notify,setUser}),
-        route==='admin'&&h(Admin,{navigate,notify}),
-        authOpen&&h(AuthModal,{tab:authTab,setTab:setAuthTab,close:()=>setAuthOpen(false),notify,setUser}),
-        profileOpen&&h(ProfileModal,{close:()=>setProfileOpen(false),user,notify,setUser}),
-        h(MobileNav,{route,navigate}),
-        toast&&h('div',{className:'fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-[80] bg-navy text-white px-5 py-3 rounded-xl shadow-2xl text-sm font-semibold flex items-center gap-2 fade-up'},h(Icon,{name:'CheckCircle2',size:18,className:'text-emerald-400'}),toast)
-      );
+    function openRegistration(){
+      const back=modal(`<button class="float-right text-xl" id="closeReg">×</button><h2 class="text-2xl font-extrabold text-navy mt-6">Create your GO PARCEL account</h2><p class="text-sm text-slate-500 mt-2">Complete verification. Your account will be reviewed within 24 hours.</p><form id="regForm" class="grid md:grid-cols-2 gap-4 mt-6"><label class="text-sm font-bold">Full name*<input name="name" required class="mt-2 w-full h-12 border border-slate-200 rounded-xl px-3" placeholder="Full name"></label><label class="text-sm font-bold">Phone number*<input name="phone" required minlength="10" class="mt-2 w-full h-12 border border-slate-200 rounded-xl px-3" placeholder="+91 98765 43210"></label><label class="text-sm font-bold">Aadhaar number*<input name="aadhaar" required pattern="[0-9]{12}" maxlength="12" class="mt-2 w-full h-12 border border-slate-200 rounded-xl px-3" placeholder="12-digit Aadhaar number"></label><label class="text-sm font-bold">Gmail address*<input name="email" type="email" required class="mt-2 w-full h-12 border border-slate-200 rounded-xl px-3" placeholder="name@gmail.com"></label><label class="text-sm font-bold md:col-span-2">Residential address*<textarea name="address" required rows="3" class="mt-2 w-full border border-slate-200 rounded-xl p-3" placeholder="House, village/city, district, state, PIN code"></textarea></label><label class="md:col-span-2 flex gap-2 text-xs text-slate-600"><input type="checkbox" required> I confirm that my details are correct.</label><button class="md:col-span-2 w-full h-12 bg-blue text-white rounded-xl font-bold">Submit for Verification</button></form>`);
+      back.querySelector('#closeReg').onclick=()=>back.remove();
+      back.querySelector('#regForm').onsubmit=e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.currentTarget));const all=users();const existing=all.find(u=>u.phone===data.phone||(u.email||'').toLowerCase()===(data.email||'').toLowerCase());if(existing){toast(existing.status==='approved'?'This account is already approved':'Your account is pending verification');set(STORAGE_CURRENT,existing);back.remove();if(window.goParcelRefreshHeader)window.goParcelRefreshHeader();return}const record={id:'GP-U-'+Date.now().toString().slice(-6),name:data.name,phone:data.phone,aadhaar:data.aadhaar,address:data.address,email:data.email,status:'pending',created:new Date().toISOString()};all.push(record);set(STORAGE_USERS,all);set(STORAGE_CURRENT,record);back.remove();if(window.goParcelRefreshHeader)window.goParcelRefreshHeader();toast('Registration submitted. Approval within 24 hours.')};
     }
 
-    function Logo(){return h('div',{className:'flex items-center gap-2'},h('div',{className:'w-10 h-10 rounded-xl bg-blue text-white flex items-center justify-center shadow-lg shadow-blue/20'},h(Icon,{name:'PackageCheck',size:22})),h('div',{className:'leading-none'},h('div',{className:'font-extrabold text-navy text-xl tracking-tight'},'GO ',h('span',{className:'text-blue'},'PARCEL')),h('div',{className:'text-[8px] font-bold tracking-[.18em] text-slate-400 mt-1'},'DELIVER WITH TRUST')))}
-
-    function Header({route,navigate,user,openAuth,openProfile,mobileMenu,setMobileMenu,signOutUser}){
-      const nav=[['home','Home'],['send','Send Parcel'],['find','Find Traveller'],['deliver','Become a Traveller'],['deliveries','My Deliveries']];
-      return h('header',{className:'fixed top-0 inset-x-0 z-50 glass border-b border-slate-100'},h('div',{className:'max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-20 flex items-center justify-between'},h('button',{onClick:()=>navigate('home')},h(Logo)),
-        h('nav',{className:'hidden lg:flex items-center gap-7'},nav.map(([r,label])=>h('button',{key:r,onClick:()=>navigate(r),className:`text-sm font-semibold transition ${route===r?'text-blue':'text-slate-600 hover:text-navy'}`},label))),
-        h('div',{className:'flex items-center gap-2'},h('button',{className:'hidden md:flex w-10 h-10 items-center justify-center rounded-full hover:bg-sky text-slate-600'},h(Icon,{name:'Bell',size:19})),
-          user?h('button',{onClick:openProfile,className:'flex items-center gap-2 pl-1 pr-2 py-1 rounded-full border border-slate-200 bg-white'},h('img',{src:user.photo||user.photoURL,alt:'',className:'w-9 h-9 rounded-full object-cover'}),h('span',{className:'hidden md:block text-sm font-bold text-navy'},(user.name||user.displayName||'User').split(' ')[0]),h(Icon,{name:'ChevronDown',size:14})):
-          h('button',{onClick:openAuth,className:'bg-navy hover:bg-blue text-white px-5 py-2.5 rounded-xl text-sm font-bold transition shadow-lg shadow-navy/10'},'Sign In'),
-          h('button',{className:'lg:hidden p-2',onClick:()=>setMobileMenu(!mobileMenu)},h(Icon,{name:mobileMenu?'X':'Menu',size:24}))),
-        mobileMenu&&h('div',{className:'lg:hidden absolute top-full left-0 right-0 bg-white border-t p-4 shadow-xl'},nav.map(([r,label])=>h('button',{key:r,onClick:()=>navigate(r),className:`block w-full text-left px-4 py-3 rounded-xl font-semibold ${route===r?'bg-sky text-blue':'text-slate-700'}`},label)))
-      ))
+    function openRequestModal(traveller='Arjun Mehta'){
+      const u=current();
+      if(!u||u.status!=='approved'){openRegistration();return}
+      const back=modal(`<button class="float-right text-xl" id="closeReq">×</button><h2 class="text-2xl font-extrabold text-navy mt-6">Send parcel request</h2><p class="text-sm text-slate-500 mt-2">Traveller: <b class="text-navy">${traveller}</b></p><form id="requestForm" class="grid gap-4 mt-6"><label class="text-sm font-bold">Pickup location<input name="pickup" required class="mt-2 w-full h-12 border border-slate-200 rounded-xl px-3"></label><label class="text-sm font-bold">Destination location<input name="destination" required class="mt-2 w-full h-12 border border-slate-200 rounded-xl px-3"></label><label class="text-sm font-bold">Parcel details<textarea name="parcel" required rows="3" class="mt-2 w-full border border-slate-200 rounded-xl p-3"></textarea></label><button class="h-12 bg-blue text-white rounded-xl font-bold">Send Request</button></form>`);
+      back.querySelector('#closeReq').onclick=()=>back.remove();
+      back.querySelector('#requestForm').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget));const all=requests();all.push({id:'GP-R-'+Date.now().toString().slice(-6),traveller,sender:{name:u.name,phone:u.phone,address:u.address,email:u.email},pickup:d.pickup,destination:d.destination,parcel:d.parcel,status:'Pending',created:new Date().toISOString()});set(STORAGE_REQUESTS,all);back.remove();toast('Request sent to '+traveller)};
     }
 
-    function Home({navigate,openAuth,user}){
-      return h('main',{className:'pt-16 md:pt-20'},
-        h('section',{className:'hero-grid relative overflow-hidden'},h('div',{className:'max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-20'},h('div',{className:'grid lg:grid-cols-2 gap-12 items-center'},
-          h('div',{className:'relative z-10 fade-up'},h('div',{className:'inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sky text-blue text-xs font-bold mb-5'},h(Icon,{name:'Sparkles',size:14}),'INDIA’S TRUSTED TRAVEL DELIVERY NETWORK'),h('h1',{className:'text-4xl md:text-6xl font-extrabold leading-[1.08] text-navy'},'Send parcels with ',h('span',{className:'text-blue'},'trusted travellers'),'.'),h('p',{className:'mt-5 text-slate-600 text-lg leading-8 max-w-xl'},'Connect with verified people travelling on your route. Fast, affordable and flexible parcel delivery across India.'),
-            h('div',{className:'mt-8 flex flex-wrap gap-3'},h('button',{onClick:()=>navigate('send'),className:'bg-blue hover:bg-navy text-white px-6 py-4 rounded-xl font-bold flex items-center gap-2 shadow-xl shadow-blue/20 transition'},h(Icon,{name:'PackagePlus',size:20}),'Send a Parcel'),h('button',{onClick:()=>navigate('deliver'),className:'bg-white border border-slate-200 text-navy px-6 py-4 rounded-xl font-bold flex items-center gap-2 hover:border-blue transition'},h(Icon,{name:'Navigation',size:20}),'Travel & Deliver')),
-            h('div',{className:'mt-8 flex items-center gap-5'},h('div',{className:'flex -space-x-2'},[1,2,3,4].map(i=>h('img',{key:i,src:`https://i.pravatar.cc/80?img=${i+20}`,className:'w-9 h-9 rounded-full border-2 border-white'}))),h('div',{},h('div',{className:'flex text-amber-400'},Array.from({length:5},(_,i)=>h(Icon,{key:i,name:'Star',size:14,className:'fill-current'}))),h('p',{className:'text-xs text-slate-500 mt-1'},h('b',{className:'text-navy'},'4.9/5'),' from 2,400+ deliveries')))),
-          h('div',{className:'relative'},h('div',{className:'absolute -inset-8 bg-blue/10 rounded-full blur-3xl'}),h('div',{className:'relative bg-white rounded-[28px] p-3 shadow-2xl border border-slate-100'},h('div',{className:'bg-gradient-to-br from-navy to-[#1d4f8f] rounded-[21px] p-6 md:p-8 text-white min-h-[420px]'},h('div',{className:'flex justify-between items-center'},h('div',{},h('p',{className:'text-blue-100 text-sm'},'Good morning'),h('h3',{className:'text-xl font-bold mt-1'},'Where is your parcel going?')),h('div',{className:'w-11 h-11 rounded-full bg-white/10 flex items-center justify-center'},h(Icon,{name:'MapPin'}))),h(SearchCard,{navigate}),h('div',{className:'absolute right-2 md:right-8 bottom-3 float hidden sm:block'},h('div',{className:'w-24 h-24 rounded-full bg-white/10 border border-white/20 flex items-center justify-center'},h(Icon,{name:'Package',size:44,className:'text-blue-200'}))))))
-        ),h('div',{className:'grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 mt-12'},[['ShieldCheck','Verified travellers','100% ID checked'],['IndianRupee','Best prices','Fair & negotiable'],['Route','Flexible routes','Village to metro'],['Headphones','24/7 support','We’re always here']].map(([icon,title,sub])=>h('div',{key:title,className:'bg-white rounded-2xl p-4 md:p-5 border border-slate-100 flex items-center gap-3'},h('div',{className:'w-11 h-11 rounded-xl bg-sky text-blue flex items-center justify-center shrink-0'},h(Icon,{name:icon,size:21})),h('div',{},h('h3',{className:'font-bold text-navy text-sm'},title),h('p',{className:'text-xs text-slate-500 mt-1'},sub))))))),
-        h('section',{className:'py-14 md:py-20 bg-white'},h('div',{className:'max-w-7xl mx-auto px-4 md:px-6'},h('div',{className:'text-center max-w-2xl mx-auto'},h('p',{className:'text-blue font-bold text-sm'},'HOW IT WORKS'),h('h2',{className:'text-3xl md:text-4xl font-extrabold text-navy mt-2'},'Delivery made simple'),h('p',{className:'text-slate-500 mt-3'},'Three easy steps to send or deliver your parcel safely.')),h('div',{className:'grid md:grid-cols-3 gap-6 mt-10'},[
-          ['1','Search & match','Enter your route and find a traveller going the same way.','Search'],['2','Connect & agree','Chat or call, confirm details, price and parcel safety.','MessagesSquare'],['3','Track delivery','Use OTP handover and track the parcel until delivery.','ScanLine']
-        ].map(([n,title,desc,icon])=>h('div',{key:n,className:'relative p-7 rounded-2xl border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition bg-white'},h('div',{className:'w-12 h-12 rounded-full bg-navy text-white flex items-center justify-center font-bold'},n),h('div',{className:'absolute top-7 right-7 text-slate-200'},h(Icon,{name:icon,size:38})),h('h3',{className:'text-lg font-bold text-navy mt-5'},title),h('p',{className:'text-sm text-slate-500 leading-6 mt-2'},desc)))))
-      ),
-        h('section',{className:'py-14 md:py-20 bg-sky/60'},h('div',{className:'max-w-7xl mx-auto px-4 md:px-6'},h('div',{className:'flex items-end justify-between'},h('div',{},h('p',{className:'text-blue font-bold text-sm'},'POPULAR ROUTES'),h('h2',{className:'text-3xl font-extrabold text-navy mt-2'},'Travellers across India')),h('button',{onClick:()=>navigate('find'),className:'hidden md:flex items-center gap-2 text-blue font-bold'},'View all',h(Icon,{name:'ArrowRight',size:18}))),h('div',{className:'grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8'},[['Nagpur','Pune','12 travellers'],['Mumbai','Ahmedabad','8 travellers'],['Delhi','Jaipur','15 travellers'],['Bangalore','Chennai','10 travellers']].map(([a,b,c])=>h('button',{key:a+b,onClick:()=>navigate('find'),className:'text-left bg-white p-5 rounded-2xl border border-white hover:border-blue hover:shadow-lg transition'},h('div',{className:'flex items-center gap-3'},h('div',{className:'w-9 h-9 rounded-full bg-sky text-blue flex items-center justify-center'},h(Icon,{name:'MapPin',size:17})),h('div',{className:'flex-1'},h('div',{className:'flex items-center gap-2 font-bold text-navy'},a,h(Icon,{name:'ArrowRight',size:14,className:'text-blue'}),b),h('p',{className:'text-xs text-slate-500 mt-1'},c)))))))))
-      );
+    let logoClicks=0,lastLogoClick=0;
+    function openAdminLogin(){
+      const back=modal(`<button class="float-right text-xl" id="closeAdmin">×</button><div class="w-12 h-12 rounded-xl bg-navy text-white grid place-items-center font-bold mb-5">ADMIN</div><h2 class="text-2xl font-extrabold text-navy">Secure Admin Login</h2><p class="text-sm text-slate-500 mt-2 mb-5">Enter authorised admin credentials.</p><form id="adminLogin" class="grid gap-4"><label class="text-sm font-bold">Admin name<input name="adminName" required autocomplete="username" class="mt-2 w-full h-12 border border-slate-200 rounded-xl px-3" placeholder="Enter admin name"></label><label class="text-sm font-bold">Password<input name="adminPassword" type="password" required autocomplete="current-password" class="mt-2 w-full h-12 border border-slate-200 rounded-xl px-3" placeholder="Enter password"></label><p id="adminError" class="hidden text-sm font-bold text-rose-600">Invalid admin name or password.</p><button class="h-12 bg-navy text-white rounded-xl font-bold">Open Admin Mode</button></form>`);
+      back.querySelector('#closeAdmin').onclick=()=>back.remove();
+      back.querySelector('#adminLogin').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget));if(d.adminName==='admin'&&d.adminPassword==='anand@varma!@#'){sessionStorage.setItem('goParcelAdmin','true');back.remove();location.hash='admin';setTimeout(renderAdmin,100);toast('Admin login successful')}else{back.querySelector('#adminError').classList.remove('hidden')}}
+    }
+    document.addEventListener('click',e=>{
+      const auth=e.target.closest('#authBtn');
+      if(auth){e.preventDefault();e.stopImmediatePropagation();openRegistration();return}
+      const logo=e.target.closest('header a[href="#home"]');
+      if(logo){const now=Date.now();logoClicks=(now-lastLogoClick<1800)?logoClicks+1:1;lastLogoClick=now;if(logoClicks>=5){logoClicks=0;openAdminLogin()}
+      }
+      const req=e.target.closest('.requestBtn');
+      if(req){e.preventDefault();e.stopImmediatePropagation();openRequestModal()}
+      const sendButton=e.target.closest('#publishBtn');
+      if(sendButton){e.preventDefault();e.stopImmediatePropagation();openRequestModal()}
+    },true);
+
+    function renderAdmin(){
+      const uList=users();const rList=requests();const root=document.getElementById('root');
+      root.innerHTML=`<header class="fixed top-0 inset-x-0 z-50 bg-navy text-white"><div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between"><a href="#home" class="font-extrabold text-lg">GO PARCEL <span class="text-blue-300">ADMIN</span></a><a href="#home" class="text-sm font-bold">Exit Admin</a></div></header><main class="pt-24 pb-16 max-w-7xl mx-auto px-4"><h1 class="text-3xl font-extrabold text-navy">Admin Verification Panel</h1><p class="text-slate-500 mb-6">Review registrations and parcel request connections.</p><div class="grid lg:grid-cols-2 gap-6"><section class="bg-white border border-slate-100 rounded-2xl p-5"><h2 class="font-bold text-navy mb-4">Registration requests (${uList.length})</h2><div class="space-y-3" id="adminUsers">${uList.length?uList.map(u=>`<article class="border border-slate-200 rounded-xl p-4"><div class="flex justify-between gap-3"><div><b>${u.name}</b><span class="ml-2 text-xs px-2 py-1 rounded-full ${u.status==='approved'?'bg-emerald-100 text-emerald-700':'bg-amber-100 text-amber-700'}">${u.status}</span></div><span class="text-xs text-slate-400">${u.id}</span></div><div class="text-sm text-slate-600 mt-3 space-y-1"><p>Phone: ${u.phone}</p><p>Aadhaar: ${u.aadhaar}</p><p>Gmail: ${u.email}</p><p>Address: ${u.address}</p></div><button data-approve="${u.id}" ${u.status==='approved'?'disabled':''} class="mt-4 px-4 py-2 rounded-lg ${u.status==='approved'?'bg-slate-100 text-slate-400':'bg-blue text-white'} text-sm font-bold">${u.status==='approved'?'Approved':'Approve User'}</button></article>`).join(''):'<p class="text-sm text-slate-500">No registrations yet.</p>'}</div></section><section class="bg-white border border-slate-100 rounded-2xl p-5"><h2 class="font-bold text-navy mb-4">Traveller–Sender Requests (${rList.length})</h2><div class="space-y-3">${rList.length?rList.map(r=>`<article class="border border-slate-200 rounded-xl p-4"><div class="flex justify-between"><b>${r.id}</b><span class="text-xs px-2 py-1 bg-sky text-blue rounded-full">${r.status}</span></div><p class="text-sm mt-3"><b>Traveller:</b> ${r.traveller}</p><p class="text-sm"><b>Sender:</b> ${r.sender.name}</p><p class="text-sm"><b>Phone:</b> ${r.sender.phone}</p><p class="text-sm"><b>Address:</b> ${r.sender.address}</p><p class="text-sm"><b>Route:</b> ${r.pickup} → ${r.destination}</p><p class="text-sm"><b>Parcel:</b> ${r.parcel}</p></article>`).join(''):'<p class="text-sm text-slate-500">No parcel requests yet.</p>'}</div></section></div></main>`;
+      root.querySelectorAll('[data-approve]').forEach(btn=>btn.onclick=()=>{const all=users();const u=all.find(x=>x.id===btn.dataset.approve);if(u){u.status='approved';set(STORAGE_USERS,all);if(current()?.id===u.id)set(STORAGE_CURRENT,u);toast(u.name+' is approved');renderAdmin()}});
     }
 
-    function SearchCard({navigate}){
-      return h('div',{className:'mt-7 bg-white rounded-2xl p-4 md:p-5 text-navy'},h('div',{className:'grid sm:grid-cols-2 gap-3'},h(LocationInput,{label:'From',placeholder:'Pickup city or PIN'}),h(LocationInput,{label:'To',placeholder:'Destination city or PIN'})),h('div',{className:'grid grid-cols-2 gap-3 mt-3'},h('div',{},h('label',{className:'text-xs font-bold text-slate-500'},'Pickup date'),h('input',{type:'date',className:'mt-2 w-full h-12 px-3 rounded-xl border border-slate-200 outline-none focus:border-blue'})),h('div',{},h('label',{className:'text-xs font-bold text-slate-500'},'Parcel weight'),h('select',{className:'mt-2 w-full h-12 px-3 rounded-xl border border-slate-200 outline-none focus:border-blue'},h('option',{},'Up to 5 kg'),h('option',{},'5–10 kg'),h('option',{},'10–20 kg')))),h('button',{onClick:()=>navigate('find'),className:'mt-4 w-full h-13 py-3.5 bg-blue hover:bg-navy text-white rounded-xl font-bold flex items-center justify-center gap-2 transition'},h(Icon,{name:'Search',size:19}),'Find Travellers'))
+    function handleRoute(){
+      if(location.hash.slice(1)==='admin'){
+        if(sessionStorage.getItem('goParcelAdmin')==='true')renderAdmin();
+        else{location.hash='home';setTimeout(openAdminLogin,50)}
+      }
     }
-    function LocationInput({label,placeholder}){return h('div',{},h('label',{className:'text-xs font-bold text-slate-500'},label),h('div',{className:'mt-2 h-12 flex items-center border border-slate-200 rounded-xl px-3 focus-within:border-blue'},h(Icon,{name:'MapPin',size:16,className:'text-blue'}),h('input',{placeholder,className:'min-w-0 flex-1 outline-none px-2 text-sm'})))}
-
-    function ParcelForm({navigate,user,notify}){
-      const [submitted,setSubmitted]=useState(false);const [loading,setLoading]=useState(false);
-      const submit=async(e)=>{e.preventDefault();setLoading(true);const data=Object.fromEntries(new FormData(e.currentTarget));if(firebaseReady&&db){await addDoc(collection(db,'parcels'),{...data,senderId:user?.uid||auth?.currentUser?.uid||'anonymous',status:'Pending',createdAt:serverTimestamp()})}setTimeout(()=>{setLoading(false);setSubmitted(true);notify('Parcel request published')},700)};
-      if(submitted)return h(SuccessState,{title:'Request published!',text:'We’re finding verified travellers on your route.',action:'View matching travellers',onAction:()=>navigate('find')});
-      return h(PageShell,{title:'Send a Parcel',subtitle:'Tell us what you need to deliver'},h('form',{onSubmit:submit,className:'grid lg:grid-cols-[1fr_340px] gap-6'},h('div',{className:'space-y-6'},h(Card,{title:'Route details',icon:'MapPin'},h('div',{className:'grid md:grid-cols-2 gap-4'},h(Field,{label:'Pickup location',name:'pickup',placeholder:'Village, city or PIN code',required:true,icon:'MapPin'}),h(Field,{label:'Destination location',name:'destination',placeholder:'Village, city or PIN code',required:true,icon:'Navigation'}))),h(Card,{title:'Parcel details',icon:'Package'},h('div',{className:'grid md:grid-cols-2 gap-4'},h(SelectField,{label:'Category',name:'category',options:['Documents','Electronics','Clothing','Food','Medicine','Other']}),h(Field,{label:'Weight',name:'weight',placeholder:'e.g. 5 kg',required:true}),h(Field,{label:'Dimensions',name:'dimensions',placeholder:'Length × width × height'}),h(Field,{label:'Description',name:'description',placeholder:'Describe the parcel'})),h('label',{className:'mt-4 flex items-center justify-center h-28 border-2 border-dashed border-slate-200 rounded-xl cursor-pointer hover:border-blue text-slate-500'},h('input',{type:'file',multiple:true,className:'hidden'}),h(Icon,{name:'ImagePlus',size:24,className:'mr-2'}),'Upload parcel images'))),h(Card,{title:'Schedule & budget',icon:'CalendarDays'},h('div',{className:'grid md:grid-cols-2 gap-4'},h(Field,{label:'Pickup date',name:'pickupDate',type:'date',required:true}),h(Field,{label:'Delivery date',name:'deliveryDate',type:'date',required:true}),h(Field,{label:'Expected budget',name:'budget',placeholder:'₹ Enter amount',required:true})))),h('div',{className:'lg:sticky lg:top-24 h-fit'},h('div',{className:'bg-navy text-white rounded-2xl p-6'},h('h3',{className:'font-bold text-lg'},'Request summary'),h('div',{className:'mt-5 space-y-3 text-sm'},h(SummaryRow,{label:'Service','Send parcel'}),h(SummaryRow,{label:'Safety fee','Included'}),h(SummaryRow,{label:'Status','Pending'})),h('button',{disabled:loading,className:'mt-6 w-full py-3.5 rounded-xl bg-blue hover:bg-white hover:text-navy font-bold transition flex justify-center items-center gap-2'},loading?h(Icon,{name:'LoaderCircle',size:19,className:'animate-spin'}):h(Icon,{name:'Send',size:18}),loading?'Publishing...':'Publish Request'),h('p',{className:'text-xs text-slate-300 text-center mt-3'},'No payment required now'))))));
-    }
-    function Card({title,icon,children}){return h('section',{className:'bg-white rounded-2xl border border-slate-100 p-5 md:p-6'},h('h2',{className:'font-bold text-navy flex items-center gap-2 mb-5'},h(Icon,{name:icon,size:19,className:'text-blue'}),title),children)}
-    function Field({label,name,placeholder,type='text',required=false,icon}){return h('label',{className:'block'},h('span',{className:'text-xs font-bold text-slate-600'},label),h('div',{className:'mt-2 h-12 border border-slate-200 rounded-xl flex items-center px-3 focus-within:border-blue'},icon&&h(Icon,{name:icon,size:16,className:'text-slate-400 mr-2'}),h('input',{name,placeholder,type,required,className:'w-full outline-none text-sm bg-transparent'})))}
-    function SelectField({label,name,options}){return h('label',{className:'block'},h('span',{className:'text-xs font-bold text-slate-600'},label),h('select',{name,className:'mt-2 w-full h-12 border border-slate-200 rounded-xl px-3 text-sm outline-none focus:border-blue'},options.map(o=>h('option',{key:o},o))))}
-    function SummaryRow({label,children}){return h('div',{className:'flex justify-between'},h('span',{className:'text-slate-300'},label),h('b',{},children))}
-
-    function FindTraveller({navigate,user,notify}){
-      const [filters,setFilters]=useState(false);const trips=[['Arjun Mehta','Nagpur','Pune','Today, 9:30 PM','3/5 kg','₹850','https://i.pravatar.cc/100?img=11'],['Riya Patil','Nagpur','Mumbai','Tomorrow, 6:00 AM','8/10 kg','₹1,200','https://i.pravatar.cc/100?img=47'],['Sahil Khan','Nagpur','Aurangabad','Dec 6, 2:30 PM','5/12 kg','₹700','https://i.pravatar.cc/100?img=12']];
-      return h(PageShell,{title:'Find a Traveller',subtitle:'Discover trusted travellers on your route'},h('div',{className:'bg-white rounded-2xl border border-slate-100 p-4 mb-6'},h('div',{className:'grid md:grid-cols-[1fr_1fr_180px_auto] gap-3'},h(LocationInput,{label:'From',placeholder:'Nagpur'}),h(LocationInput,{label:'To',placeholder:'Pune'}),h('div',{},h('label',{className:'text-xs font-bold text-slate-500'},'Travel date'),h('input',{type:'date',className:'mt-2 h-12 w-full border border-slate-200 rounded-xl px-3 outline-none'})),h('button',{onClick:()=>notify('Showing matching travellers'),className:'md:mt-6 h-12 px-5 bg-blue text-white rounded-xl font-bold flex items-center justify-center gap-2'},h(Icon,{name:'Search',size:18}),'Search'))),h('div',{className:'flex gap-2 mt-4'},['Verified only','Capacity available','Under ₹1000'].map(x=>h('button',{key:x,onClick:()=>setFilters(!filters),className:`px-3 py-1.5 rounded-full text-xs font-bold ${filters?'bg-sky text-blue':'bg-slate-100 text-slate-600'}`},x))),h('div',{className:'grid lg:grid-cols-[1fr_340px] gap-6'},h('div',{className:'space-y-4'},trips.map((t,i)=>h(TravellerCard,{key:i,trip:t,notify}))),h('div',{className:'hidden lg:block h-[420px] rounded-2xl bg-[#dcecff] border border-slate-100 relative overflow-hidden'},h('div',{className:'absolute inset-0 opacity-40'},h('div',{className:'w-64 h-1 bg-blue absolute top-1/2 left-1/4 rotate-12'})),h('div',{className:'absolute inset-0 flex items-center justify-center'},h('div',{className:'bg-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2'},h(Icon,{name:'MapPinned',size:20,className:'text-blue'}),h('b',{className:'text-navy'},'3 matches nearby')))))));
-    }
-    function TravellerCard({trip,notify}){const [name,a,b,time,capacity,price,photo]=trip;return h('article',{className:'bg-white border border-slate-100 rounded-2xl p-5 flex flex-col sm:flex-row gap-4 hover:shadow-lg transition'},h('img',{src:photo,className:'w-16 h-16 rounded-2xl object-cover'}),h('div',{className:'flex-1'},h('div',{className:'flex items-start justify-between'},h('div',{},h('div',{className:'flex items-center gap-2'},h('h3',{className:'font-bold text-navy'},name),h(Icon,{name:'BadgeCheck',size:17,className:'text-blue fill-sky'})),h('p',{className:'text-xs text-slate-500 mt-1'},'Verified • 48 deliveries')),h('div',{className:'text-right'},h('p',{className:'text-lg font-extrabold text-navy'},price),h('p',{className:'text-[10px] text-slate-400'},'expected'))),h('div',{className:'mt-4 flex flex-wrap items-center gap-3'},h('span',{className:'px-3 py-1.5 bg-sky text-blue rounded-lg text-xs font-bold'},`${a} → ${b}`),h('span',{className:'text-xs text-slate-500 flex items-center gap-1'},h(Icon,{name:'Clock',size:13}),time),h('span',{className:'text-xs text-slate-500 flex items-center gap-1'},h(Icon,{name:'Package',size:13}),capacity,' available')),h('button',{onClick:()=>notify('Request sent to '+name),className:'mt-4 w-full sm:w-auto px-5 py-2.5 bg-navy text-white rounded-xl text-sm font-bold hover:bg-blue'},'Send Request')))}
-
-    function BecomeTraveller({navigate,user,notify}){const submit=e=>{e.preventDefault();notify('Journey published successfully');navigate('deliveries')};return h(PageShell,{title:'Become a Traveller',subtitle:'Earn while travelling on your regular route'},h('div',{className:'grid lg:grid-cols-[1fr_340px] gap-6'},h('form',{onSubmit:submit,className:'bg-white rounded-2xl border border-slate-100 p-5 md:p-6'},h('h2',{className:'font-bold text-navy mb-5'},'Journey details'),h('div',{className:'grid md:grid-cols-2 gap-4'},h(Field,{label:'Starting location',name:'from',placeholder:'City or PIN code',required:true,icon:'MapPin'}),h(Field,{label:'Destination',name:'to',placeholder:'City or PIN code',required:true,icon:'Navigation'}),h(Field,{label:'Journey date',name:'date',type:'date',required:true}),h(Field,{label:'Departure time',name:'time',type:'time',required:true}),h(Field,{label:'Available capacity',name:'capacity',placeholder:'e.g. 10 kg',required:true}),h(Field,{label:'Expected charges',name:'charges',placeholder:'₹ per delivery',required:true})),h('button',{className:'mt-6 w-full py-3.5 bg-blue text-white rounded-xl font-bold flex justify-center items-center gap-2'},h(Icon,{name:'Navigation',size:18}),'Publish Journey')),h('div',{className:'space-y-4'},h('div',{className:'bg-navy text-white rounded-2xl p-6'},h(Icon,{name:'ShieldCheck',size:30,className:'text-blue-200'}),h('h3',{className:'font-bold text-lg mt-4'},'Travel safely'),h('p',{className:'text-sm text-slate-300 mt-2 leading-6'},'Only accept parcels you can safely carry. Never transport prohibited items.')),h('div',{className:'bg-white border border-slate-100 rounded-2xl p-5'},h('h3',{className:'font-bold text-navy'},'Prohibited items'),h('p',{className:'text-xs text-slate-500 mt-2 leading-5'},'No illegal goods, weapons, explosives, restricted medicines or perishable items.'))))));}
-
-    function Deliveries({navigate,notify}){
-      const tabs=['All','Pending','Active','Completed','Cancelled'];const [tab,setTab]=useState('All');
-      const deliveries=[['GP-4821','Nagpur → Pune','Arjun Mehta','In Transit','Dec 4','https://i.pravatar.cc/80?img=11'],['GP-4750','Mumbai → Nashik','Riya Patil','Delivered','Dec 2','https://i.pravatar.cc/80?img=47'],['GP-4698','Delhi → Jaipur','Sahil Khan','Pending','Nov 28','https://i.pravatar.cc/80?img=12']];
-      return h(PageShell,{title:'My Deliveries',subtitle:'Track your parcels and journeys'},h('div',{className:'grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6'},[['4','Active deliveries','blue','Truck'],['12','Completed','emerald','CircleCheck'],['2','Pending','amber','Clock'],['1','Cancelled','rose','Ban']].map(([n,label,color,icon])=>h('div',{key:label,className:'bg-white border border-slate-100 rounded-2xl p-4 md:p-5'},h('div',{className:'flex justify-between'},h('span',{className:`text-2xl font-extrabold text-${color}-500`},n),h(Icon,{name:icon,size:20,className:`text-${color}-500`})),h('p',{className:'text-xs text-slate-500 mt-2'},label))),h('div',{className:'flex gap-2 overflow-x-auto hide-scroll mb-4'},tabs.map(t=>h('button',{key:t,onClick:()=>setTab(t),className:`shrink-0 px-4 py-2 rounded-full text-sm font-bold ${tab===t?'bg-navy text-white':'bg-white border border-slate-200 text-slate-600'}`},t))),h('div',{className:'space-y-3'},deliveries.filter(d=>tab==='All'||d[3]===tab||(tab==='Active'&&d[3]!=='Delivered'&&d[3]!=='Pending')).map(d=>h('article',{key:d[0],className:'bg-white border border-slate-100 rounded-2xl p-4 md:p-5'},h('div',{className:'flex flex-col sm:flex-row sm:items-center gap-4'},h('div',{className:'w-12 h-12 rounded-xl bg-sky text-blue flex items-center justify-center'},h(Icon,{name:'Package',size:22})),h('div',{className:'flex-1'},h('div',{className:'flex items-center gap-2'},h('b',{className:'text-navy'},d[0]),h('span',{className:'text-xs px-2 py-1 rounded-full bg-sky text-blue'},d[3])),h('p',{className:'text-sm font-semibold mt-1'},d[1])),h('div',{className:'flex items-center gap-2'},h('img',{src:d[5],className:'w-8 h-8 rounded-full'}),h('div',{},h('p',{className:'text-xs text-slate-400'},'Traveller'),h('p',{className:'text-sm font-bold'},d[2]))),h('button',{onClick:()=>notify('Delivery details opened'),className:'px-4 py-2 border border-slate-200 rounded-xl text-sm font-bold hover:border-blue'},'Details'))))));
-    }
-
-    function Profile({navigate,user,notify,setUser}){return h(PageShell,{title:'Profile',subtitle:'Manage your account and verification'},h('div',{className:'grid lg:grid-cols-[280px_1fr] gap-6'},h('aside',{className:'bg-white border border-slate-100 rounded-2xl p-6 text-center h-fit'},h('div',{className:'relative inline-block'},h('img',{src:user?.photo||user?.photoURL||'https://ui-avatars.com/api/?name=User',className:'w-24 h-24 rounded-full object-cover mx-auto'}),h('span',{className:'absolute bottom-1 right-1 w-6 h-6 rounded-full bg-emerald-500 border-2 border-white'})),h('h2',{className:'font-bold text-navy mt-4'},user?.name||user?.displayName||'User'),h('p',{className:'text-xs text-slate-500 mt-1'},user?.email||user?.phoneNumber||'Verified member'),h('div',{className:'mt-4 inline-flex items-center gap-1 px-3 py-1.5 bg-sky text-blue rounded-full text-xs font-bold'},h(Icon,{name:'BadgeCheck',size:14}),'Verified account')),h('div',{className:'space-y-5'},h(Card,{title:'Personal information',icon:'UserRound'},h('div',{className:'grid md:grid-cols-2 gap-4'},h(Field,{label:'Full name',name:'name',placeholder:user?.name||user?.displayName||''}),h(Field,{label:'Email address',name:'email',placeholder:user?.email||''}),h(Field,{label:'Phone number',name:'phone',placeholder:user?.phone||'+91'})),h('button',{onClick:()=>notify('Profile updated'),className:'mt-5 px-5 py-3 bg-navy text-white rounded-xl text-sm font-bold'},'Save Changes')),h(Card,{title:'Account security',icon:'ShieldCheck'},h('button',{onClick:()=>notify('Verification status: verified'),className:'w-full flex items-center justify-between p-3 rounded-xl bg-slate-50'},h('span',{className:'text-sm font-bold'},'Phone verification'),h('span',{className:'text-xs text-emerald-600 font-bold'},'Verified'))))));}
-
-    function Admin({navigate,notify}){const stats=[['Total users','12,480','Users'],['Travellers','3,240','Navigation'],['Parcel requests','8,950','Package'],['Active deliveries','1,284','Truck'],['Completed','7,620','CircleCheck'],['Cancelled','184','Ban']];return h(PageShell,{title:'Admin Control Center',subtitle:'Platform overview and management',admin:true},h('div',{className:'grid grid-cols-2 lg:grid-cols-3 gap-4'},stats.map(([label,value,icon])=>h('div',{key:label,className:'bg-white border border-slate-100 rounded-2xl p-5'},h('div',{className:'flex justify-between'},h('p',{className:'text-xs font-bold text-slate-500'},label),h(Icon,{name:icon,size:19,className:'text-blue'})),h('p',{className:'text-2xl font-extrabold text-navy mt-3'},value))),h('div',{className:'mt-6 grid lg:grid-cols-2 gap-5'},h('div',{className:'bg-white border border-slate-100 rounded-2xl p-5'},h('h3',{className:'font-bold text-navy'},'Recent reports'),[1,2,3].map(i=>h('div',{key:i,className:'flex items-center justify-between py-3 border-b border-slate-100 last:border-0'},h('div',{},h('p',{className:'text-sm font-bold'},'Suspicious parcel report'),h('p',{className:'text-xs text-slate-400 mt-1'},`Request GP-48${i}0`)),h('button',{onClick:()=>notify('Report marked for review'),className:'text-xs text-blue font-bold'},'Review')))),h('div',{className:'bg-white border border-slate-100 rounded-2xl p-5'},h('h3',{className:'font-bold text-navy'},'User management'),h('button',{onClick:()=>notify('User management opened'),className:'mt-4 w-full p-4 rounded-xl bg-sky text-left flex justify-between items-center'},h('span',{className:'font-bold text-navy'},'Manage users & verification'),h(Icon,{name:'ArrowRight',size:18,className:'text-blue'})))));}
-
-    function AuthModal({tab,setTab,close,notify,setUser}){
-      const [phone,setPhone]=useState('+91');const [otp,setOtp]=useState('');const [sent,setSent]=useState(false);const [timer,setTimer]=useState(30);const confirmRef=useRef(null);
-      useEffect(()=>{if(sent&&timer>0){const t=setTimeout(()=>setTimer(timer-1),1000);return()=>clearTimeout(t)}},[sent,timer]);
-      const google=async()=>{if(!firebaseReady){notify('Add Firebase configuration to enable Google sign-in');return}try{const result=await signInWithPopup(auth,new GoogleAuthProvider());const u=result.user;const ref=doc(db,'users',u.uid);await setDoc(ref,{name:u.displayName,email:u.email,phone:u.phoneNumber||'',photo:u.photoURL,verified:u.emailVerified,provider:'google',createdAt:serverTimestamp()},{merge:true});setUser({uid:u.uid,name:u.displayName,email:u.email,photo:u.photoURL,verified:true});close();notify('Signed in with Google')}catch(e){notify(e.message)}};
-      const sendOtp=async()=>{if(!firebaseReady){notify('Add Firebase configuration to enable phone OTP');return}try{if(!window.recaptchaVerifier){window.recaptchaVerifier=new RecaptchaVerifier(auth,'recaptcha-container',{size:'normal'})}confirmRef.current=await signInWithPhoneNumber(auth,phone,window.recaptchaVerifier);setSent(true);setTimer(30);notify('OTP sent to '+phone)}catch(e){notify(e.message)}};
-      const verify=async()=>{try{const result=await confirmRef.current.confirm(otp);const u=result.user;setUser({uid:u.uid,name:u.phoneNumber,phone:u.phoneNumber,photo:`https://ui-avatars.com/api/?name=User`,verified:true});close();notify('Phone verified successfully')}catch(e){notify('Invalid or expired OTP')}};
-      return h('div',{className:'fixed inset-0 z-[70] bg-navy/50 backdrop-blur-sm flex items-center justify-center p-4'},h('div',{className:'bg-white w-full max-w-md rounded-3xl p-6 relative fade-up'},h('button',{onClick:close,className:'absolute right-5 top-5 text-slate-400'},h(Icon,{name:'X',size:21})),h(Logo),h('h2',{className:'text-2xl font-extrabold text-navy mt-6'},tab==='google'?'Welcome to GO PARCEL':'Verify your number'),h('p',{className:'text-sm text-slate-500 mt-2'},'Secure login for trusted parcel delivery'),h('div',{className:'grid grid-cols-2 bg-slate-100 p-1 rounded-xl mt-5'},[['google','Google'],['phone','Phone OTP']].map(([v,l])=>h('button',{key:v,onClick:()=>setTab(v),className:`py-2.5 rounded-lg text-sm font-bold ${tab===v?'bg-white text-navy shadow-sm':'text-slate-500'}`},l))),tab==='google'?h('button',{onClick:google,className:'mt-5 w-full h-13 py-3.5 border border-slate-200 rounded-xl font-bold flex items-center justify-center gap-3 hover:border-blue'},h('span',{className:'text-lg font-extrabold text-blue'},'G'),'Continue with Google'):h('div',{className:'mt-5'},!sent?h('div',{},h('label',{className:'text-xs font-bold text-slate-600'},'Mobile number'),h('input',{value:phone,onChange:e=>setPhone(e.target.value),placeholder:'+91 98765 43210',className:'mt-2 w-full h-12 px-4 border border-slate-200 rounded-xl outline-none focus:border-blue'}),h('div',{id:'recaptcha-container',className:'mt-3'}),h('button',{onClick:sendOtp,className:'mt-4 w-full py-3.5 bg-blue text-white rounded-xl font-bold'},'Send OTP')):h('div',{},h('label',{className:'text-xs font-bold text-slate-600'},'Enter 6-digit OTP'),h('input',{value:otp,onChange:e=>setOtp(e.target.value.replace(/\D/g,'').slice(0,6)),placeholder:'••••••',className:'mt-2 w-full h-12 px-4 border border-slate-200 rounded-xl text-center tracking-[.5em] font-bold outline-none focus:border-blue'}),h('button',{onClick:verify,className:'mt-4 w-full py-3.5 bg-blue text-white rounded-xl font-bold'},'Verify & Continue'),h('button',{disabled:timer>0,onClick:sendOtp,className:'mt-3 w-full text-sm text-slate-500 disabled:opacity-60'},timer>0?`Resend OTP in 0:${String(timer).padStart(2,'0')}`:'Resend OTP'))),h('p',{className:'text-[11px] text-slate-400 text-center mt-5'},'By continuing, you agree to GO PARCEL’s Terms and Privacy Policy')));
-    }
-
-    function ProfileModal({close,user,notify,setUser}){return h('div',{className:'fixed inset-0 z-[70] bg-navy/40 flex justify-end'},h('div',{className:'w-full max-w-sm bg-white h-full p-6 fade-up'},h('div',{className:'flex justify-between items-center'},h('h2',{className:'font-bold text-navy'},'My Account'),h('button',{onClick:close},h(Icon,{name:'X',size:20}))),h('div',{className:'text-center mt-8'},h('img',{src:user?.photo||user?.photoURL||'https://ui-avatars.com/api/?name=User',className:'w-20 h-20 rounded-full mx-auto'}),h('h3',{className:'font-bold text-navy mt-3'},user?.name||user?.displayName||'User'),h('p',{className:'text-xs text-slate-500'},user?.email||user?.phoneNumber)),h('div',{className:'mt-8 space-y-2'},[['profile','Edit Profile','UserRound'],['deliveries','My Deliveries','Package'],['admin','Admin Panel','ShieldCheck']].map(([r,l,icon])=>h('button',{key:r,onClick:()=>{close();location.hash=r},className:'w-full p-4 rounded-xl hover:bg-slate-50 flex items-center gap-3 text-sm font-bold text-navy'},h(Icon,{name:icon,size:19,className:'text-blue'}),l)),h('button',{onClick:()=>{close();notify('Signed out successfully')},className:'w-full p-4 rounded-xl hover:bg-rose-50 flex items-center gap-3 text-sm font-bold text-rose-600'},h(Icon,{name:'LogOut',size:19}),'Sign Out')));
-    }
-
-    function PageShell({title,subtitle,children,admin=false}){return h('main',{className:'pt-20 md:pt-24 pb-24 md:pb-12 min-h-screen bg-[#f7f9fc]'},h('div',{className:'max-w-7xl mx-auto px-4 md:px-6'},h('div',{className:'mb-6'},h('div',{className:'flex items-center gap-2 text-xs text-slate-400 mb-2'},h('span',{},'GO PARCEL'),h(Icon,{name:'ChevronRight',size:12}),h('span',{className:'text-blue font-bold'},title)),h('h1',{className:'text-2xl md:text-3xl font-extrabold text-navy'},title),subtitle&&h('p',{className:'text-sm text-slate-500 mt-1'},subtitle)),children))}
-    function SuccessState({title,text,action,onAction}){return h(PageShell,{title:'Success',subtitle:''},h('div',{className:'max-w-md mx-auto bg-white border border-slate-100 rounded-3xl p-8 text-center mt-12'},h('div',{className:'w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto'},h(Icon,{name:'Check',size:30})),h('h2',{className:'text-2xl font-extrabold text-navy mt-5'},title),h('p',{className:'text-sm text-slate-500 mt-2'},text),h('button',{onClick:onAction,className:'mt-6 px-5 py-3 bg-blue text-white rounded-xl font-bold'},action)))}
-    function MobileNav({route,navigate}){const items=[['home','Home','House'],['send','Send','PackagePlus'],['find','Find','Search'],['deliveries','Deliveries','Truck'],['profile','Profile','User']];return h('nav',{className:'md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-slate-100 px-2 pb-[env(safe-area-inset-bottom)]'},h('div',{className:'h-16 grid grid-cols-5'},items.map(([r,label,icon])=>h('button',{key:r,onClick:()=>navigate(r),className:`flex flex-col items-center justify-center gap-1 text-[10px] font-bold ${route===r?'text-blue':'text-slate-400'}`},h(Icon,{name:icon,size:20}),label))))}
-
-    createRoot(document.getElementById('root')).render(h(App));
+    window.addEventListener('hashchange',()=>setTimeout(handleRoute,20));handleRoute();
+  })();
   </script>
 </body>
 </html>
